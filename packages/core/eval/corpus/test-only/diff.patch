@@ -1,0 +1,18 @@
+diff --git a/test/format.test.ts b/test/format.test.ts
+new file mode 100644
+index 0000000..a728cd7
+--- /dev/null
++++ b/test/format.test.ts
+@@ -0,0 +1,12 @@
++import { describe, expect, it } from "vitest";
++import { formatPrice } from "../src/format";
++
++describe("formatPrice", () => {
++  it("formats whole dollars", () => {
++    expect(formatPrice(500)).toBe("$5.00");
++  });
++
++  it("formats cents", () => {
++    expect(formatPrice(1999)).toBe("$19.99");
++  });
++});

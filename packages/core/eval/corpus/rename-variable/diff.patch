@@ -1,0 +1,17 @@
+diff --git a/src/cart.ts b/src/cart.ts
+index dfd19c6..98033e1 100644
+--- a/src/cart.ts
++++ b/src/cart.ts
+@@ -4,9 +4,9 @@ export interface Item {
+ }
+ 
+ export function cartTotal(items: Item[]): number {
+-  let sum = 0;
++  let total = 0;
+   for (const item of items) {
+-    sum += item.price * item.qty;
++    total += item.price * item.qty;
+   }
+-  return sum;
++  return total;
+ }

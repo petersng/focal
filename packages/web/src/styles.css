@@ -1,0 +1,446 @@
+/* Colors follow color-scheme: the system's by default, or the one picked with the header switch. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d1117);
+  --fg: light-dark(#1f2328, #e6edf3);
+  --muted: light-dark(#59636e, #9198a1);
+  --border: light-dark(#d1d9e0, #3d444d);
+  --add-bg: light-dark(#dafbe1, #12261e);
+  --del-bg: light-dark(#ffebe9, #25171c);
+  --add-ln: light-dark(#aceebb, #1f4a2c);
+  --del-ln: light-dark(#ffcecb, #4c1f22);
+  --add-sign: light-dark(#1a7f37, #3fb950);
+  --del-sign: light-dark(#cf222e, #f85149);
+  --gap-bg: light-dark(#ddf4ff, #121d2f);
+  --lit-bg: light-dark(#fff8c5, #3d3200);
+  --lit-ln: light-dark(#f5e08a, #5c4a00);
+  --note-hover: light-dark(#ddf4ff, #1d2d43);
+  --syn-comment: light-dark(#59636e, #9198a1);
+  --syn-keyword: light-dark(#cf222e, #ff7b72);
+  --syn-string: light-dark(#0a3069, #a5d6ff);
+  --syn-number: light-dark(#0550ae, #79c0ff);
+  --syn-function: light-dark(#8250df, #d2a8ff);
+  --syn-type: light-dark(#953800, #ffa657);
+  --syn-tag: light-dark(#116329, #7ee787);
+  --t1: light-dark(#cf222e, #ff7b72);
+  --t2: light-dark(#9a6700, #d29922);
+  --t3: light-dark(#59636e, #9198a1);
+  --ok: light-dark(#1a7f37, #3fb950);
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+a {
+  color: inherit;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-weight: 600;
+  text-decoration: none;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.crumbs a {
+  color: var(--fg);
+}
+.crumbs [aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+}
+.me {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.theme {
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.me img {
+  border-radius: 50%;
+}
+main {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.center {
+  text-align: center;
+  padding-top: 64px;
+}
+.banner {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 8px 0;
+}
+.banner.error {
+  border-color: var(--t1);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.filters details label {
+  display: block;
+}
+.inbox {
+  width: 100%;
+  border-collapse: collapse;
+}
+.inbox td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.muted {
+  color: var(--muted);
+}
+.badge {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.t1 {
+  color: var(--t1);
+}
+.t2 {
+  color: var(--t2);
+}
+.t3 {
+  color: var(--t3);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 12px 0;
+}
+.card.focused {
+  outline: 2px solid var(--t2);
+}
+.card header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fold {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.fold-all {
+  margin: 8px 0;
+}
+.risk {
+  min-width: 2.5ch;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+.risk-high {
+  color: var(--t1);
+}
+.risk-mid {
+  color: var(--t2);
+}
+.risk-low {
+  color: var(--t3);
+}
+.card .reviewed {
+  margin-left: auto;
+}
+.why {
+  margin: 6px 0;
+}
+.ai-notes {
+  margin: 6px 0;
+}
+.ai-notes .badge {
+  margin-left: 0;
+}
+.note-lines {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.scoring {
+  margin: 6px 0;
+  color: var(--muted);
+}
+.scoring summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.reasons,
+.comments {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+.comments li {
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+/* The note whose lines are highlighted in the diff. */
+.comments li:is(:hover, :focus-within),
+.inline-comment:is(:hover, :focus-within) td,
+.explain-note:is(:hover, :focus-within) td {
+  background: var(--note-hover);
+}
+.diff-wrap {
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.diff {
+  width: 100%;
+  border-collapse: collapse;
+  font:
+    12px/20px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  tab-size: 4;
+}
+.diff .ln {
+  width: 1%;
+  min-width: 40px;
+  padding: 0 8px;
+  color: var(--muted);
+  text-align: right;
+  vertical-align: top;
+  user-select: none;
+}
+.diff .code {
+  padding: 0 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.diff .sign {
+  display: inline-block;
+  width: 1.5ch;
+  user-select: none;
+}
+.d-add {
+  background: var(--add-bg);
+}
+.d-add .ln {
+  background: var(--add-ln);
+}
+.d-add .sign {
+  color: var(--add-sign);
+}
+.d-del {
+  background: var(--del-bg);
+}
+.d-del .ln {
+  background: var(--del-ln);
+}
+.d-del .sign {
+  color: var(--del-sign);
+}
+.diff tr.lit {
+  background: var(--lit-bg);
+}
+.diff tr.lit .ln {
+  background: var(--lit-ln);
+}
+.d-gap td,
+.d-more td {
+  background: var(--gap-bg);
+  color: var(--muted);
+}
+.tok-comment,
+.tok-prolog,
+.tok-doctype,
+.tok-cdata {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.tok-keyword,
+.tok-important,
+.tok-atrule,
+.tok-rule {
+  color: var(--syn-keyword);
+}
+.tok-string,
+.tok-char,
+.tok-template-string,
+.tok-regex,
+.tok-attr-value,
+.tok-url {
+  color: var(--syn-string);
+}
+.tok-number,
+.tok-boolean,
+.tok-constant,
+.tok-property,
+.tok-attr-name,
+.tok-variable,
+.tok-symbol {
+  color: var(--syn-number);
+}
+.tok-function,
+.tok-method,
+.tok-selector {
+  color: var(--syn-function);
+}
+.tok-class-name,
+.tok-builtin,
+.tok-namespace,
+.tok-maybe-class-name {
+  color: var(--syn-type);
+}
+.tok-tag,
+.tok-inserted {
+  color: var(--syn-tag);
+}
+.tok-tag .tok-punctuation,
+.tok-interpolation-punctuation {
+  color: var(--fg);
+}
+.tok-deleted {
+  color: var(--syn-keyword);
+}
+.tok-bold {
+  font-weight: 600;
+}
+.tok-italic {
+  font-style: italic;
+}
+.gh-comment td {
+  padding: 6px 10px;
+  border-left: 3px solid var(--border);
+  background: var(--bg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+}
+.gh-comment.reply td {
+  padding-left: 28px;
+}
+.gh-meta {
+  margin-bottom: 2px;
+}
+.gh-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.inline-comment td {
+  padding: 4px 8px;
+  border-left: 3px solid var(--t2);
+}
+.explain-note td {
+  padding: 4px 8px;
+  border-left: 3px solid var(--syn-number);
+  white-space: normal;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+}
+.explain-badge {
+  margin-left: 0;
+  border-color: currentColor;
+  color: var(--syn-number);
+}
+.inline-toggles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: 12px;
+  color: var(--muted);
+}
+.inline-toggles label {
+  color: var(--fg);
+}
+.sev {
+  font-size: 12px;
+  font-weight: 600;
+}
+.sev-concern {
+  color: var(--t1);
+}
+.sev-warning {
+  color: var(--t2);
+}
+.sev-info {
+  color: var(--muted);
+}
+.feedback {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.down-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.down-form textarea {
+  flex: 1 1 240px;
+  min-height: 2.5em;
+}
+.banner.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+details {
+  margin: 12px 0;
+}

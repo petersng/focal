@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "rootDir": "../.." },
+  "include": ["src", "test", "eval", "vitest.config.ts", "../../test"],
+  "exclude": ["eval/corpus", "eval/corpus-local", "eval/results"]
+}

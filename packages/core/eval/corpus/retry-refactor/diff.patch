@@ -1,0 +1,42 @@
+diff --git a/src/services/retry.ts b/src/services/retry.ts
+index 0299aeb..a8af24c 100644
+--- a/src/services/retry.ts
++++ b/src/services/retry.ts
+@@ -1,12 +1,33 @@
+-export async function withRetry<T>(fn: () => Promise<T>, attempts: number): Promise<T> {
++export interface RetryOptions {
++  attempts: number;
++  baseDelayMs?: number;
++  maxDelayMs?: number;
++  shouldRetry?: (err: unknown) => boolean;
++}
++
++export async function withRetry<T>(fn: () => Promise<T>, options: RetryOptions): Promise<T> {
++  const baseDelay = options.baseDelayMs ?? 100;
++  const maxDelay = options.maxDelayMs ?? 5000;
+   let lastError: unknown;
+-  for (let i = 0; i < attempts; i++) {
++  for (let attempt = 0; attempt < options.attempts; attempt++) {
+     try {
+       return await fn();
+     } catch (err) {
+       lastError = err;
+-      await new Promise((resolve) => setTimeout(resolve, 100 * (i + 1)));
++      if (options.shouldRetry && !options.shouldRetry(err)) {
++        throw err;
++      }
++      if (attempt === options.attempts - 1) {
++        break;
++      }
++      const delay = Math.min(baseDelay * 2 ** attempt, maxDelay);
++      if (delay > 0) {
++        await new Promise((resolve) => setTimeout(resolve, delay));
++      }
+     }
+   }
+-  throw lastError;
++  if (lastError instanceof Error) {
++    throw lastError;
++  }
++  throw new Error(String(lastError));
+ }

@@ -1,0 +1,11 @@
+diff --git a/src/search.ts b/src/search.ts
+index d43359b..a29f8e8 100644
+--- a/src/search.ts
++++ b/src/search.ts
+@@ -1,5 +1,5 @@
+ import { prisma } from "./db";
+ 
+ export async function searchUsers(term: string) {
+-  return prisma.user.findMany({ where: { name: { contains: term } } });
++  return prisma.$queryRawUnsafe(`SELECT id, name FROM "User" WHERE name ILIKE '%${term}%'`);
+ }

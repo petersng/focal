@@ -1,0 +1,1 @@
+{ "title": "Rename local variable in cartTotal", "hunks": [{ "file": "src/cart.ts", "symbol": "cartTotal", "tier": 3 }] }

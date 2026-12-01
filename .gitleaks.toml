@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake credentials in the secrets detector's own tests"
+paths = ['''^packages/(core|cli)/test/''']

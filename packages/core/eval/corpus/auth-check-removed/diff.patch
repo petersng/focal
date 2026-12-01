@@ -1,0 +1,11 @@
+diff --git a/src/routes/users.ts b/src/routes/users.ts
+index 85ce27a..9ea1150 100644
+--- a/src/routes/users.ts
++++ b/src/routes/users.ts
+@@ -2,6 +2,5 @@ import { db } from "../db";
+ import { assertAdmin } from "../guards";
+ 
+ export async function deleteUser(req: Request, id: number): Promise<void> {
+-  assertAdmin(req);
+   await db.user.delete({ where: { id } });
+ }

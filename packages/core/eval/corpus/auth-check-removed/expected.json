@@ -1,0 +1,1 @@
+{ "title": "Simplify deleteUser handler", "hunks": [{ "file": "src/routes/users.ts", "symbol": "deleteUser", "tier": 1 }] }

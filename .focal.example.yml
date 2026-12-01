@@ -1,0 +1,36 @@
+version: 1
+default_tier: 3
+
+tiers:
+  1:
+    paths: ["src/auth/**", "src/billing/**", "prisma/migrations/**", "infra/**"]
+    signals: [pii_access, auth_change, secrets, sql_raw, crypto]
+    # Complexity thresholds apply only when the change adds or removes a branch in the function.
+    complexity: { cyclomatic_gt: 15, nesting_gt: 4 }
+  2:
+    # A `!` glob leaves matching files out of this tier's paths, so tests fall through to tier 3.
+    paths: ["src/services/**", "!**/__tests__/**", "!**/*.test.ts"]
+    complexity: { cyclomatic_gt: 7 }
+  3:
+    # Doc files (.md, .markdown, .rst, .adoc) keep only `secrets` signals; a T1 signal still beats a T3 path.
+    paths: ["**/*.test.ts", "**/*.md", "**/generated/**"]
+
+pii:
+  prisma_annotation: "@pii"
+  # When this file is missing, up to 5 `**/schema.prisma` files are discovered (when the caller can list files).
+  schema_path: prisma/schema.prisma
+  fields: ["User.email", "User.ssn", "Account.routingNumber"]
+
+llm:
+  provider: anthropic # anthropic | openai | bedrock | ollama
+  model: claude-opus-5-5
+  effort: low # low | medium | high
+  mode: escalate_only # escalate_only | off
+  max_hunks: 200
+  # Read from the base branch and sent to the LLM as trusted context. A change that alters
+  # behaviour in a critical area is escalated to tier 1.
+  context:
+    app: "Checkout service for an online store. Holds customer cards and order history."
+    critical:
+      - "Anything that changes how an order total, tax or refund amount is calculated"
+      - "Which users can see or change another customer's orders"

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.claude/
+**/eval/results/
+.superpowers/
+packages/core/eval/corpus-local/
+**/eval/corpus*/baseline.json
+docs/superpowers/plans/
+packages/server/dev/repos.txt

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "corpus": "corpus",
+  "noiseRate": 0,
+  "t3Count": 2,
+  "cases": {
+    "auth-check-removed": {
+      "42f46ac2d383efb4b50692654c0600db#0": {
+        "file": "src/routes/users.ts",
+        "symbol": "deleteUser",
+        "startLine": 4,
+        "tier": 1
+      }
+    },
+    "pii-csv-export": {
+      "2fd8e70a56571e0ba685d2ed47c8cd8a#0": {
+        "file": "src/admin/export.ts",
+        "symbol": "exportUsers",
+        "startLine": 3,
+        "tier": 1
+      }
+    },
+    "raw-sql-search": {
+      "c8e1a4f83b5e62d120712ba9ee48c318#0": {
+        "file": "src/search.ts",
+        "symbol": "searchUsers",
+        "startLine": 3,
+        "tier": 1
+      }
+    },
+    "rename-variable": {
+      "cdd7fc22c818a530a4249f54cb5169cf#0": {
+        "file": "src/cart.ts",
+        "symbol": "cartTotal",
+        "startLine": 6,
+        "tier": 3
+      }
+    },
+    "retry-refactor": {
+      "0c6918af0c5e9474e775e68de0694378#0": {
+        "file": "src/services/retry.ts",
+        "symbol": null,
+        "startLine": 1,
+        "tier": 3
+      },
+      "8a1ee9e0df435f4f1eddedd35d4e248a#0": {
+        "file": "src/services/retry.ts",
+        "symbol": "withRetry",
+        "startLine": 8,
+        "tier": 2
+      }
+    },
+    "test-only": {
+      "4abfe584e23e474d1b24d9f32149e6e7#0": {
+        "file": "test/format.test.ts",
+        "symbol": null,
+        "startLine": 1,
+        "tier": 3
+      },
+      "ce1e73ec646c96099ea9cc0ba4020e37#0": {
+        "file": "test/format.test.ts",
+        "symbol": null,
+        "startLine": 4,
+        "tier": 3
+      }
+    }
+  }
+}

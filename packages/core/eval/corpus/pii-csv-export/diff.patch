@@ -1,0 +1,13 @@
+diff --git a/src/admin/export.ts b/src/admin/export.ts
+index 0ae0a51..8977485 100644
+--- a/src/admin/export.ts
++++ b/src/admin/export.ts
+@@ -1,6 +1,6 @@
+ import { prisma } from "../db";
+ 
+ export async function exportUsers(): Promise<string> {
+-  const users = await prisma.user.findMany({ select: { name: true } });
+-  return users.map((u) => u.name).join("\n");
++  const users = await prisma.user.findMany({ select: { name: true, ssn: true } });
++  return users.map((u) => [u.name, u.ssn].join(",")).join("\n");
+ }

@@ -1,0 +1,4 @@
+# Repos the local dev server lists, one owner/repo per line.
+# Copy to repos.txt (git-ignored) and edit. Read on every request, so edits apply on reload.
+# Blank lines and lines starting with # are ignored.
+your-org/your-repo

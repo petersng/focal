@@ -1,0 +1,8 @@
+dist
+coverage
+pnpm-lock.yaml
+packages/core/eval/corpus
+packages/core/eval/corpus-local
+packages/core/eval/results
+docs/superpowers
+packages/server/test-results
